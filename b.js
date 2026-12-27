@@ -1,5 +1,5 @@
 (function(){'use strict';
-var C={"k": "51b224646d37", "s": "s1Tr13K1WiyrQ/bAE7U6Eg==", "n": 5000000, "v": "YG/enCSUigC+RKiq", "w": "Uo+IcfdC/A21lJG5Q8139xYzvmesn9e5eiINxRRlY6Tyod3VaPpUzRC9qzJ8HY13"},me=document.currentScript,SRC=me.getAttribute('data-d'),PRE=me.getAttribute('data-pre')||'',KEY=null,urls={};
+var C={"k": "51b224646d37", "s": "s1Tr13K1WiyrQ/bAE7U6Eg==", "n": 5000000, "v": "YG/enCSUigC+RKiq", "w": "FYRv8EpK6Q/1QcfTAtL/sXuPwgCjcbpzZH6kAixN3gWuSEPmI/zyzQ5As4f1XrTf"},me=document.currentScript,SRC=me.getAttribute('data-d'),PRE=me.getAttribute('data-pre')||'',KEY=null,urls={};
 function txt(t,x,c){var e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e}
 function un(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
 function b64(u){return btoa(String.fromCharCode.apply(null,new Uint8Array(u)))}
@@ -9,7 +9,7 @@ if(!('DecompressionStream' in window)||!window.crypto||!crypto.subtle||!window.i
 function db(mode,fn){return new Promise(function(ok,no){var q=indexedDB.open('fam',1);q.onupgradeneeded=function(){q.result.createObjectStore('k')};q.onerror=no;q.onsuccess=function(){try{var t=q.result.transaction('k',mode),r=fn(t.objectStore('k'));t.oncomplete=function(){q.result.close();ok(r&&r.result)};t.onerror=t.onabort=no}catch(e){no(e)}}})}
 function imp(raw){return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])}
 function saved(){return db('readonly',function(s){return s.get('key')}).catch(function(){}).then(function(r){if(r&&r.k===C.k)return r.key;var s=null;try{s=JSON.parse(sessionStorage.getItem('fam'))}catch(e){}return s&&s.k===C.k?imp(un(s.r)):null})}
-function norm(s){return s.normalize('NFKC').toLowerCase().replace(/[^א-תa-z0-9]/g,'')}
+function norm(s){return s.normalize('NFKC').toLowerCase().replace(/[^א-תa-z0-9]/g,'').replace(/וו+/g,'ו').replace(/יי+/g,'י')}
 function unlock(pw,keep){var raw;return crypto.subtle.importKey('raw',new TextEncoder().encode(norm(pw)),'PBKDF2',false,['deriveKey']).then(function(b){return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:un(C.s),iterations:C.n},b,{name:'AES-GCM',length:256},false,['decrypt'])}).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:un(C.v),additionalData:new TextEncoder().encode('wrap')},k,un(C.w))}).then(function(r){raw=r;return imp(r)}).then(function(k){
  function ses(){try{sessionStorage.setItem('fam',JSON.stringify({k:C.k,r:b64(raw)}))}catch(e){}return k}
  return keep?db('readwrite',function(s){s.put({k:C.k,key:k},'key')}).then(function(){return k},ses):ses()})}
