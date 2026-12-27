@@ -1,0 +1,1 @@
+(function(){var u=location.href.split('#')[0],k='fam-r:'+u;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}fetch(u,{cache:'reload'}).then(function(){location.reload()})})();
