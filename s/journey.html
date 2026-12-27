@@ -193,9 +193,11 @@ figure:target button.im{outline:3px solid var(--ink);outline-offset:3px}
 .jmp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}.jmp a{background:var(--b);color:#fff;text-decoration:none;font-weight:600;border-radius:8px;padding:10px 16px;min-height:44px}
 .aq{max-width:760px;margin-bottom:18px;padding:22px 24px;scroll-margin-top:80px}.aq h3{font-size:23px;color:var(--ink);margin-bottom:8px}.cd.aq p{font-size:18px;line-height:1.6}
 .aq figure{margin:14px 0 4px;max-width:420px}.aq figure button{border:0;padding:0;background:none;cursor:zoom-in;display:block}.aq figure img{border-radius:8px;max-height:340px;width:auto}.aq figcaption{font-size:15px;color:var(--mut);margin-top:6px}
+.phb{margin-top:14px}.phb [hidden]{display:none}.phb>div>button{font:600 17px var(--sans);min-height:48px;padding:0 20px;border-radius:8px;border:1px solid var(--pine);background:var(--pine);color:#fff;cursor:pointer;margin:0 0 6px 8px}.phb>div>.sec2{background:none;color:var(--ink);border-color:var(--mut)}.cd.aq .phb p{margin:0 0 8px}.cd.aq .phb .adr:empty{display:none}.adr{overflow-wrap:anywhere}
+.ths{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ths button{position:relative;border:0;padding:0;background:none;width:84px;height:84px}.ths img{width:100%;height:100%;object-fit:cover;border-radius:8px}.ths span{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#000b;color:#fff;font:700 18px/26px var(--sans)}.snd button[hidden]{display:none}
 .aq .ln{margin:10px 0 14px}.aq .ln a{display:inline-block;margin-inline-end:18px;padding:6px 0}
 .ask label{display:block;font-weight:600;margin-bottom:6px}.ask textarea,.ask input{width:100%;font:400 18px/1.5 var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--mut);border-radius:8px;padding:11px 13px;text-align:right}.ask textarea{resize:vertical;min-height:92px}
-.snd{position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 24px #0002;padding:14px max(16px,calc((100vw - 1120px)/2));display:grid;grid-template-columns:auto auto minmax(140px,240px) 1fr;gap:8px 14px;align-items:center}.snd[hidden]{display:none}
+.snd{position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -8px 24px #0002;padding:14px max(16px,calc((100vw - 1120px)/2));display:grid;grid-template-columns:minmax(0,1fr) auto minmax(140px,200px) auto;gap:8px 14px;align-items:center}.snd[hidden]{display:none}
 .snd p{margin:0;font-weight:700}.snd label{margin:0}.snd .bt{display:flex;gap:8px;flex-wrap:wrap}.snd button{font:600 17px var(--sans);min-height:48px;padding:0 20px;border-radius:8px;border:1px solid var(--pine);background:var(--pine);color:#fff;cursor:pointer}.snd .sec2{background:none;color:var(--ink);border-color:var(--mut)}
 @media(max-width:820px){.ask{padding-bottom:230px}.snd{grid-template-columns:auto 1fr;padding:12px 16px}.snd p,.snd .bt{grid-column:1/-1}.snd .bt button{flex:1 1 auto;padding:0 10px}.aq{padding:18px}}
 #g01 .im img{object-fit:contain}
@@ -354,7 +356,7 @@ figure:target button.im{outline:3px solid var(--ink);outline-offset:3px}
 <tr>
 <td>חנה, אנג'ה (1922 או 1925)</td>
 <td>לא ידוע היכן הייתה</td>
-<td>דז'רז'וניוב ואנטוורפן. נישאה לטלר. נפטרה כנראה בתשס"ח (2008) ונקברה בהר המנוחות.</td>
+<td>דז'רז'וניוב ואנטוורפן. נישאה לטלר, ובתם היא יונה רוב. נפטרה כנראה בתשס"ח (2008) ונקברה בהר המנוחות.</td>
 </tr>
 </tbody>
 </table></div>
@@ -465,19 +467,30 @@ if($('.yt')){trees();if(document.fonts&&document.fonts.ready)document.fonts.read
 // askbox: שאלות למשפחה. התשובות נשמרות רק במכשיר, ונשלחות בהודעה שהמשיב שולח בעצמו
 var ak=$('#ask');
 if(ak){(function(){
- var KEY='fam-ask',bar=$('.snd',ak),st=$('.snd p',ak),nm=$('#ask-n'),T=$$('textarea',ak),D={};
+ var KEY='fam-ask',bar=$('.snd',ak),st=$('.snd p',ak),nm=$('#ask-n'),T=$$('textarea',ak),D={},fi=$('#ask-f'),F=[],adr=ak.getAttribute('data-ml').split('').reverse().join('').replace('*','@'),
+  can=function(L){try{return !!(navigator.share&&navigator.canShare&&navigator.canShare({files:L}))}catch(e){return false}},
+  mob=matchMedia('(pointer:coarse)').matches&&can([new File(['x'],'a.jpg',{type:'image/jpeg'})]);
+ $$('.ph-m',ak).forEach(function(x){x.hidden=!mob});$$('.ph-d',ak).forEach(function(x){x.hidden=mob});
+ // תמונות שנבחרו נשארות במכשיר עד שהאדם משתף אותן בעצמו
+ function thumbs(){$$('.ths',ak).forEach(function(h){h.textContent='';F.forEach(function(f,i){var b=el('button'),m=el('img');b.type='button';b.setAttribute('aria-label','הסרת תמונה '+(i+1));m.src=f.u;m.alt='';b.append(m,el('span','','×'));b.addEventListener('click',function(){URL.revokeObjectURL(f.u);F.splice(F.indexOf(f),1);thumbs();upd()});h.append(b)})})}
+ $$('[data-pick]',ak).forEach(function(b){b.addEventListener('click',function(){fi.click()})});
+ fi.addEventListener('change',function(){Array.prototype.forEach.call(fi.files,function(f){if(F.length<10)F.push({f:f,u:URL.createObjectURL(f)})});fi.value='';thumbs();upd()});
  try{var v=JSON.parse(localStorage.getItem(KEY)||'{}');if(v&&typeof v==='object')D=v}catch(e){}
  function put(f){if(typeof D[f.id]==='string')f.value=D[f.id].slice(0,+f.getAttribute('maxlength'))}
  T.concat(nm).forEach(function(f){put(f);f.addEventListener('input',function(){D[f.id]=f.value;try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}upd()})});
  function full(){return T.filter(function(t){return t.value.trim()})}
- function upd(){var n=full().length;bar.hidden=!n;st.textContent=n===1?'כתבתם תשובה אחת':'כתבתם '+n+' תשובות'}
- function text(){return 'תשובות לשאלות המשפחה'+(nm.value.trim()?', מאת '+nm.value.trim():'')+'\n\n'+full().map(function(t){return t.getAttribute('data-q')+'\n'+t.value.trim()}).join('\n\n')}
+ function upd(){var n=full().length,m=F.length,a=n===1?'תשובה אחת':n?n+' תשובות':'',b=m===1?'תמונה אחת':m?m+' תמונות':'';bar.hidden=!n&&!m;st.textContent='מוכן לשליחה: '+a+(a&&b?' ו':'')+(a&&b&&m>1?'-':'')+b;$$('[data-go]',bar).forEach(function(x){var g=x.getAttribute('data-go');x.hidden=g==='sh'?!m:g==='cp'?!n:!!m})}
+ function text(){return 'תשובות לשאלות המשפחה'+(nm.value.trim()?', מאת '+nm.value.trim():'')+(full().length?'\n\n':'')+full().map(function(t){return t.getAttribute('data-q')+'\n'+t.value.trim()}).join('\n\n')}
  function old(x){var a=el('textarea');a.value=x;a.style.position='fixed';a.style.opacity='0';document.body.append(a);a.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}
  function copy(cb){var x=text();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(function(){cb(true)},function(){cb(old(x))});else cb(old(x))}
  $$('[data-go]',ak).forEach(function(b){b.addEventListener('click',function(){var g=b.getAttribute('data-go'),x=encodeURIComponent(text());
   if(g==='cp'){copy(function(ok){st.textContent=ok?'התשובות הועתקו. אפשר להדביק אותן בהודעה לדב.':'ההעתקה לא הצליחה. אפשר לסמן את הטקסט ולהעתיק ידנית.'});return}
+  if(g==='ad'){var ok=old(adr),o=$('.adr',b.parentNode);if(o)o.textContent=(ok?'הכתובת הועתקה: ':'הכתובת: ')+adr;return}
+  if(g==='mp'){var o2=$('.adr',b.parentNode);if(o2)o2.textContent='לא נפתח מייל? שולחים לכתובת '+adr;location.href='mailto:'+adr+'?subject='+encodeURIComponent('תמונות למשפחה')+(full().length?'&body='+x.replace(/%0A/g,'%0D%0A'):'');return}
+  if(g==='sh'){var L=F.map(function(f){return f.f});if(!can(L)){st.textContent='הטלפון לא מאפשר לשתף את התמונות מכאן. אפשר לשלוח אותן במייל לכתובת '+adr;return}
+   var c=full().length&&old(text());navigator.share({files:L,title:'תמונות למשפחה',text:text()}).then(function(){st.textContent='התמונות עברו לאפליקציה שבחרתם.'+(c?' הטקסט לא מופיע שם? מדביקים אותו, הוא כבר הועתק.':'')+' במייל, הכתובת היא '+adr},function(e){if(e&&e.name!=='AbortError')st.textContent='השיתוף לא נפתח. אפשר לשלוח את התמונות במייל לכתובת '+adr});return}
   if(g==='wa'){var no=ak.getAttribute('data-wa').replace(/\D/g,'');window.open('https://wa.me/'+no+'?text='+x,'_blank','noopener');if(!no){st.textContent='נפתח וואטסאפ. בוחרים את דב ברשימה ולוחצים על שליחה. לא נפתח? לחצו על "העתקה".';return}}
-  else location.href='mailto:'+ak.getAttribute('data-ml').split('').reverse().join('').replace('*','@')+'?subject='+encodeURIComponent('תשובות לשאלות המשפחה')+'&body='+x.replace(/%0A/g,'%0D%0A');
+  else location.href='mailto:'+adr+'?subject='+encodeURIComponent('תשובות לשאלות המשפחה')+'&body='+x.replace(/%0A/g,'%0D%0A');
   st.textContent='נפתחה הודעה עם התשובות. נשאר רק ללחוץ שם על שליחה. לא נפתחה? לחצו על "העתקה".'})});
  upd()})()}
 })();
